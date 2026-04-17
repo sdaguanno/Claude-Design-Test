@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  html,body{margin:0;background:var(--cream);font-family:var(--font-body);color:var(--fg-1);}
+  .card{padding:28px 32px;display:flex;align-items:center;gap:30px;}
+
+  /* MARK — solid terracotta disc, cream "Co" monogram in Caprasimo.
+     A small cream coffee bean sits where a diacritic would go on the "o". */
+  .mark{
+    width:92px;height:92px;border-radius:50%;
+    background:var(--terracotta);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow-soft);
+    flex:none;
+    position:relative;
+  }
+  .mark .mono{
+    font-family:var(--font-display);
+    font-size:48px;line-height:1;color:var(--paper-white);
+    letter-spacing:-.02em;
+    transform:translateY(2px);
+  }
+  /* The bean — positioned over the "o" of "Co" */
+  .mark .bean{
+    position:absolute;
+    /* sits over the "o", tilted to mirror the acute on "é" (lower-left → upper-right) */
+    right:20px;top:14px;
+    width:16px;height:18px;
+    transform:rotate(28deg);
+    pointer-events:none;
+  }
+  .mark .bean svg{width:100%;height:100%;display:block;}
+
+  .wordmark{
+    font-family:var(--font-display);font-size:68px;line-height:1;
+    color:var(--espresso);letter-spacing:-.015em;
+  }
+
+  .stacks{display:flex;flex-direction:column;gap:6px;min-width:0;}
+  .kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mycelium);font-weight:600;}
+  .note{font-size:13px;color:var(--fg-3);max-width:52ch;line-height:1.5;}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="mark" aria-label="Cafe Olé mark">
+      <div class="mono">Co</div>
+      <span class="bean" aria-hidden="true">
+        <svg viewBox="0 0 22 22" fill="none">
+          <ellipse cx="11" cy="11" rx="5.5" ry="9.5" fill="#FBF6EB"/>
+          <!-- crease flows along the bean's long axis -->
+          <path d="M 11 2.5 C 12.5 7, 12.5 15, 11 19.5"
+                stroke="#C75A3C" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        </svg>
+      </span>
+    </div>
+    <div class="stacks">
+      <div class="kicker">Primary wordmark + mark</div>
+      <div class="wordmark">Cafe Olé</div>
+      <div class="note">Caprasimo in Espresso on Cream. The mark is a terracotta disc with a "Co" monogram — a small cream coffee bean sits where a diacritic would, tilted to match the acute on <b>é</b>. One motif, used once.</div>
+    </div>
+  </div>
+</body>
+</html>

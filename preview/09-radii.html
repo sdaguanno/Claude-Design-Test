@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>html,body{margin:0;background:var(--cream);font-family:var(--font-body);}
+.w{padding:22px 28px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;align-items:end;}
+.cell{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.sh{width:78px;height:78px;background:var(--sand);}
+.r-sm{border-radius:6px;} .r-md{border-radius:12px;} .r-lg{border-radius:20px;} .r-xl{border-radius:28px;} .r-pill{border-radius:999px;}
+.lbl{font-family:var(--font-mono);font-size:11px;color:var(--fg-3);}
+</style></head>
+<body><div class="w">
+<div class="cell"><div class="sh r-sm"></div><div class="lbl">sm · 6</div></div>
+<div class="cell"><div class="sh r-md"></div><div class="lbl">md · 12</div></div>
+<div class="cell"><div class="sh r-lg"></div><div class="lbl">lg · 20</div></div>
+<div class="cell"><div class="sh r-xl"></div><div class="lbl">xl · 28</div></div>
+<div class="cell"><div class="sh r-pill" style="width:120px;"></div><div class="lbl">pill · 999</div></div>
+</div></body></html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" aria-label="Cafe Olé mark">
+  
+  
+  <circle cx="80" cy="80" r="76" fill="none" stroke="#2B1D14" stroke-width="2"></circle>
+  
+  <circle cx="80" cy="80" r="60" fill="#C75A3C"></circle>
+  
+  <path d="M 62 58 C 72 50, 90 50, 100 58" fill="none" stroke="#F5EBD8" stroke-width="3" stroke-linecap="round"></path>
+  
+  <text x="80" y="100" text-anchor="middle" class="co">Cö</text>
+  
+  <defs>
+    <path id="arcTop" d="M 16 80 A 64 64 0 0 1 144 80"></path>
+    <path id="arcBot" d="M 20 80 A 60 60 0 0 0 140 80"></path>
+  </defs>
+</svg>

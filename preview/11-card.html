@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>html,body{margin:0;background:var(--cream);font-family:var(--font-body);color:var(--fg-1);}
+.w{padding:24px 28px;}
+.card{background:var(--sand);border-radius:20px;box-shadow:var(--shadow-soft);padding:24px;display:flex;gap:20px;align-items:center;}
+.thumb{width:88px;height:88px;border-radius:16px;background:linear-gradient(135deg,var(--terracotta),var(--sunbleached));flex:none;position:relative;overflow:hidden;}
+.thumb::after{content:"";position:absolute;inset:0;background:url('../assets/textures/grain.svg');opacity:.2;mix-blend-mode:multiply;}
+.title{font-family:var(--font-display);font-size:26px;line-height:1;}
+.sub{color:var(--fg-2);font-size:14px;margin-top:6px;}
+.row{display:flex;gap:10px;margin-top:10px;}
+.chip{background:#DDE3CC;color:var(--moss);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;}
+.price{margin-left:auto;font-family:var(--font-display);font-size:28px;}
+</style></head>
+<body><div class="w">
+<div class="card">
+  <div class="thumb"></div>
+  <div>
+    <div class="title">Lion's mane latte</div>
+    <div class="sub">Oat milk. Functional mushroom extract.</div>
+    <div class="row"><span class="chip">Lion's mane</span><span class="chip">Oat</span></div>
+  </div>
+  <div class="price">$5.75</div>
+</div>
+</div></body></html>

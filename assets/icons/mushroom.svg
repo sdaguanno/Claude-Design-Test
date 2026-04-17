@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-label="Mushroom">
+  
+  <path d="M 5 16 C 5 9, 11 5, 16 5 C 21 5, 27 9, 27 16 Z"></path>
+  
+  <path d="M 11 16 L 11 23 C 11 25, 13 27, 16 27 C 19 27, 21 25, 21 23 L 21 16"></path>
+  
+  <circle cx="12" cy="11" r="1.2" fill="currentColor" stroke="none"></circle>
+  <circle cx="18" cy="9.5" r="1.6" fill="currentColor" stroke="none"></circle>
+  <circle cx="21" cy="13" r="1" fill="currentColor" stroke="none"></circle>
+</svg>

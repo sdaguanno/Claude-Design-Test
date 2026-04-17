@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=1280"/>
+<title>Cafe Olé — Mushroom coffee in Ocean Park</title>
+<link rel="stylesheet" href="../../colors_and_type.css"/>
+<link rel="stylesheet" href="website.css"/>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState } = React;
+
+// ----- Nav -----
+function Nav() {
+  return (
+    <nav className="nav">
+      <div className="nav-inner">
+        <a className="brand" href="#">
+          <span className="dot"></span>
+          Cafe Olé
+        </a>
+        <a className="link" href="#menu">Menu</a>
+        <a className="link" href="#story">Our story</a>
+        <a className="link" href="#visit">Visit</a>
+        <a className="link" href="#journal">Journal</a>
+        <div className="spacer"></div>
+        <a className="btn ghost" href="#">Sign in</a>
+        <a className="btn primary" href="#">Order ahead →</a>
+      </div>
+    </nav>
+  );
+}
+
+// ----- Hero -----
+function Hero() {
+  return (
+    <section className="hero">
+      <div className="inner">
+        <div>
+          <div className="kicker">Ocean Park · Santa Monica</div>
+          <h1>Mushroom coffee.<br/>Sharper than <em>it sounds.</em></h1>
+          <p className="lead">
+            Lion's mane, reishi, chaga and cordyceps, pulled through a Linea
+            Mini and a very opinionated barista. Two blocks from the sand.
+          </p>
+          <div className="ctas">
+            <a className="btn primary" href="#">Order ahead</a>
+            <a className="btn ghost" href="#menu">See the menu</a>
+          </div>
+        </div>
+        <div className="art">
+          <svg className="cup" viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M 20 40 L 85 40 L 80 100 C 80 108 74 112 68 112 L 37 112 C 31 112 25 108 25 100 Z"/>
+            <path d="M 85 52 C 100 52 100 78 85 80"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ----- Info ribbon -----
+function Ribbon() {
+  return (
+    <div className="ribbon">
+      <div className="inner">
+        <div><b>Open today</b> · 6:30am – 4pm</div>
+        <div>2108 Main St, Santa Monica</div>
+        <div><b>Now brewing</b> · Ethiopia Yirgacheffe + lion's mane</div>
+        <div>Order ahead is live →</div>
+      </div>
+    </div>
+  );
+}
+
+// ----- Menu -----
+const ITEMS = [
+  { name: "Lion's mane latte",  desc: "Oat milk, lion's mane extract, two shots.",          price: "$5.75", tags: ["Lion's mane","Oat"], cat: "Mushroom", thumb: "" },
+  { name: "Reishi cortado",     desc: "Grounding. Slightly bitter. Half the foam of a cap.", price: "$4.75", tags: ["Reishi"],            cat: "Mushroom", thumb: "alt2" },
+  { name: "Cordyceps americano",desc: "Long black, cordyceps tincture. Before a surf.",      price: "$4.25", tags: ["Cordyceps"],         cat: "Mushroom", thumb: "alt4" },
+  { name: "Chaga mocha",        desc: "Dark chocolate, chaga, a crack of sea salt.",         price: "$5.95", tags: ["Chaga"],             cat: "Mushroom", thumb: "alt5" },
+  { name: "House cappuccino",   desc: "No mushroom, no attitude. Just good espresso.",       price: "$4.50", tags: [],                    cat: "Classic",  thumb: "alt1" },
+  { name: "Flat white",         desc: "Microfoam, ristretto pull, whole milk by default.",   price: "$4.75", tags: [],                    cat: "Classic",  thumb: "alt3" },
+];
+
+function Menu() {
+  const [cat, setCat] = useState("All");
+  const cats = ["All","Mushroom","Classic","Cold","Pastry"];
+  const shown = cat === "All" ? ITEMS : ITEMS.filter(i => i.cat === cat);
+  return (
+    <section id="menu" className="section menu">
+      <div className="header">
+        <div>
+          <div className="kicker">Today's menu</div>
+          <h2>Small list.<br/>Big on fungi.</h2>
+        </div>
+        <div className="filters">
+          {cats.map(c => (
+            <button key={c} className={"chip " + (cat===c?"active":"")} onClick={() => setCat(c)}>{c}</button>
+          ))}
+        </div>
+      </div>
+      <div className="menu-grid">
+        {shown.map(it => (
+          <article key={it.name} className="item">
+            <div className={"thumb " + it.thumb}>
+              {it.cat === "Mushroom" && <span className="tag">Mushroom</span>}
+            </div>
+            <h3>{it.name}</h3>
+            <div className="desc">{it.desc}</div>
+            <div className="foot">
+              <div className="price">{it.price}</div>
+              <div className="tags">{it.tags.map(t => <span key={t}>{t}</span>)}</div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+// ----- Story -----
+function Story() {
+  return (
+    <section id="story" className="section">
+      <div className="story">
+        <div className="portrait"></div>
+        <div>
+          <div className="kicker">Our story</div>
+          <h2>We opened because we couldn't find a good one.</h2>
+          <p>
+            Cafe Olé started in a garage on 4th street — two friends, a
+            refurbished La Marzocco, and a stubborn theory that mushroom coffee
+            didn't have to taste like dirt.
+          </p>
+          <p>
+            We source lion's mane from a family farm in Oregon, roast with
+            Canyon in DTLA, and pull every shot like it matters. Because it does.
+          </p>
+          <a className="btn ink" href="#">Read the long version →</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ----- Visit -----
+function Visit() {
+  return (
+    <section id="visit" className="section">
+      <div className="visit">
+        <div>
+          <div className="kicker">Come by</div>
+          <h2>2108 Main St,<br/>Santa Monica.</h2>
+          <div className="row"><div className="lbl">Mon – Fri</div><div className="val">6:30am – 4pm</div></div>
+          <div className="row"><div className="lbl">Sat – Sun</div><div className="val">7am – 5pm</div></div>
+          <div className="row"><div className="lbl">Parking</div><div className="val">Street, metered till 6pm</div></div>
+          <div className="row"><div className="lbl">Wi-Fi</div><div className="val">Yes, but the window seat gets you sun</div></div>
+          <div style={{marginTop:24}}><a className="btn primary" href="#">Get directions</a></div>
+        </div>
+        <div className="map">
+          <div className="pin"></div>
+          <svg className="wave" viewBox="0 0 200 30" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <path d="M 2 20 C 20 10, 40 30, 60 20 C 80 10, 100 30, 120 20 C 140 10, 160 30, 180 20 C 190 15, 195 20, 198 18"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ----- Footer -----
+function Footer() {
+  return (
+    <footer className="foot">
+      <div className="foot-inner">
+        <div>
+          <h4>Cafe Olé</h4>
+          <p>Mushroom coffee, four blocks from the Pacific. Open seven days.</p>
+        </div>
+        <ul>
+          <li style={{fontWeight:600,color:"var(--cream)"}}>Visit</li>
+          <li><a href="#">Hours</a></li>
+          <li><a href="#">Directions</a></li>
+          <li><a href="#">Parking</a></li>
+        </ul>
+        <ul>
+          <li style={{fontWeight:600,color:"var(--cream)"}}>Order</li>
+          <li><a href="#">Pickup</a></li>
+          <li><a href="#">Cap Club</a></li>
+          <li><a href="#">Gift cards</a></li>
+        </ul>
+        <ul>
+          <li style={{fontWeight:600,color:"var(--cream)"}}>Follow</li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Journal</a></li>
+          <li><a href="#">Newsletter</a></li>
+        </ul>
+      </div>
+      <div className="legal">© 2026 Cafe Olé · 2108 Main St · Santa Monica, CA</div>
+    </footer>
+  );
+}
+
+function App() {
+  return (
+    <>
+      <Nav />
+      <Hero />
+      <Ribbon />
+      <Menu />
+      <Story />
+      <Visit />
+      <Footer />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>

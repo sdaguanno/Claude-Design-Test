@@ -1,0 +1,243 @@
+/* =========================================================================
+   Cafe Olé — Design Tokens
+   Colors, typography, spacing, radii, shadows, motion.
+   All tokens are CSS custom properties on :root.
+   ========================================================================= */
+
+/* Font substitution flag:
+   - Display: Caprasimo (Google Fonts)    — intended as final, replace if brand has custom slab
+   - Body:    Sofia Sans (Google Fonts)   — intended as final
+   - Mono:    JetBrains Mono (Google Fonts)
+*/
+@import url('https://fonts.googleapis.com/css2?family=Caprasimo&family=Sofia+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* ---------- Color — Raw palette ---------- */
+  --cream:        #F5EBD8;   /* page */
+  --sand:         #E8DCC4;   /* surface / card */
+  --sand-deep:    #D9C9AA;   /* hover surface */
+  --espresso:     #2B1D14;   /* primary ink */
+  --espresso-85:  #4A382C;
+  --mycelium:     #6B4A2B;   /* secondary ink */
+  --terracotta:   #C75A3C;   /* primary accent */
+  --terracotta-deep: #A8472D;
+  --sunbleached:  #E8A04A;   /* amber highlight */
+  --moss:         #6B7A4A;   /* mushroom cue */
+  --ocean:        #5A7A8C;   /* cool accent */
+  --paper-white:  #FBF6EB;   /* highest light surface */
+
+  /* ---------- Color — Semantic ---------- */
+  --bg-page:         var(--cream);
+  --bg-surface:      var(--sand);
+  --bg-surface-hi:   var(--paper-white);
+  --bg-inverse:      var(--espresso);
+
+  --fg-1:            var(--espresso);     /* primary text */
+  --fg-2:            var(--mycelium);     /* secondary text */
+  --fg-3:            #8A6E52;             /* tertiary text */
+  --fg-on-accent:    var(--paper-white);
+  --fg-on-inverse:   var(--cream);
+
+  --accent:          var(--terracotta);
+  --accent-hover:    var(--terracotta-deep);
+  --highlight:       var(--sunbleached);
+  --link:            var(--ocean);
+
+  --success:         var(--moss);
+  --warning:         var(--sunbleached);
+  --danger:          #B03A2E;
+  --info:            var(--ocean);
+
+  --border-hairline: rgba(43, 29, 20, 0.12);
+  --border-strong:   rgba(43, 29, 20, 0.24);
+
+  --focus-ring:      var(--sunbleached);
+
+  /* ---------- Typography — Families ---------- */
+  --font-display:    'Caprasimo', 'Cooper Black', 'Chaparral Pro', Georgia, serif;
+  --font-body:       'Sofia Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:       'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* ---------- Typography — Scale (1.25 / major third, anchored at 16px) ---------- */
+  --fs-xs:     12px;
+  --fs-sm:     14px;
+  --fs-base:   16px;
+  --fs-md:     20px;
+  --fs-lg:     25px;
+  --fs-xl:     31px;
+  --fs-2xl:    39px;
+  --fs-3xl:    49px;
+  --fs-4xl:    61px;
+  --fs-5xl:    76px;
+
+  /* ---------- Typography — Weights ---------- */
+  --fw-light:    300;
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+
+  /* ---------- Typography — Line heights & tracking ---------- */
+  --lh-tight:    1.05;
+  --lh-display:  1.1;
+  --lh-heading:  1.2;
+  --lh-body:     1.55;
+  --lh-loose:    1.75;
+
+  --ls-display:  -0.02em;
+  --ls-heading:  -0.01em;
+  --ls-label:    0.08em;
+  --ls-body:     0em;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --sp-0:   0;
+  --sp-1:   4px;
+  --sp-2:   8px;
+  --sp-3:   12px;
+  --sp-4:   16px;
+  --sp-5:   24px;
+  --sp-6:   32px;
+  --sp-7:   48px;
+  --sp-8:   64px;
+  --sp-9:   96px;
+
+  /* ---------- Radii ---------- */
+  --radius-sm:   6px;
+  --radius-md:   12px;
+  --radius-lg:   20px;
+  --radius-xl:   28px;
+  --radius-pill: 999px;
+
+  /* ---------- Shadows ---------- */
+  --shadow-soft:   0 1px 2px rgba(43,29,20,.06), 0 8px 24px rgba(43,29,20,.06);
+  --shadow-lifted: 0 2px 4px rgba(43,29,20,.08), 0 16px 40px rgba(43,29,20,.12);
+  --shadow-inset:  inset 0 0 0 1px var(--border-hairline);
+
+  /* ---------- Motion ---------- */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro:   120ms;
+  --dur-ui:      220ms;
+  --dur-page:    400ms;
+
+  /* ---------- Layout ---------- */
+  --container-max: 1200px;
+  --prose-max:     720px;
+  --nav-h:         72px;
+}
+
+/* =========================================================================
+   Semantic element styles — opt in by applying .prose or using the elements
+   directly. Kept non-destructive: does not style raw h1/p globally.
+   ========================================================================= */
+
+.ds-reset, .prose {
+  color: var(--fg-1);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-regular);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Display (hero / landing) */
+.type-display-xl {
+  font-family: var(--font-display);
+  font-size: var(--fs-5xl);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  font-weight: var(--fw-regular); /* Caprasimo only has one weight */
+  color: var(--fg-1);
+}
+
+.type-display {
+  font-family: var(--font-display);
+  font-size: var(--fs-4xl);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  color: var(--fg-1);
+}
+
+/* Headings */
+.type-h1 {
+  font-family: var(--font-display);
+  font-size: var(--fs-3xl);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  color: var(--fg-1);
+}
+.type-h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  color: var(--fg-1);
+}
+.type-h3 {
+  font-family: var(--font-body);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-xl);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  color: var(--fg-1);
+}
+.type-h4 {
+  font-family: var(--font-body);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-heading);
+  color: var(--fg-1);
+}
+.type-h5 {
+  font-family: var(--font-body);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-md);
+  line-height: var(--lh-heading);
+  color: var(--fg-1);
+}
+
+/* Body */
+.type-lead {
+  font-family: var(--font-body);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+  color: var(--fg-2);
+}
+.type-body {
+  font-family: var(--font-body);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  color: var(--fg-1);
+}
+.type-small {
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--fg-2);
+}
+
+/* Labels / caps */
+.type-label {
+  font-family: var(--font-body);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+
+/* Price / mono / receipt */
+.type-price {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  line-height: 1;
+  color: var(--fg-1);
+}
+.type-mono {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--fg-2);
+  letter-spacing: 0;
+}

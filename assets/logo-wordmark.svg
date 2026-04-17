@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 140" width="520" height="140" aria-label="Cafe Olé">
+  
+  <text x="10" y="102" class="wm">Cafe Ol</text>
+  
+  <text x="395" y="102" class="wm">e</text>
+  
+  <path d="M 405 36 C 425 20, 455 20, 478 34" class="sw"></path>
+  <circle cx="488" cy="40" r="4.5" class="dot"></circle>
+</svg>

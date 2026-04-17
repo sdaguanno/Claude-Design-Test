@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Cafe Olé — App UI kit</title>
+<link rel="stylesheet" href="../../colors_and_type.css"/>
+<style>
+  html,body{margin:0;min-height:100vh;background:#E8DCC4;display:flex;align-items:center;justify-content:center;padding:40px 20px;font-family:var(--font-body);}
+  .stage{display:flex;gap:32px;flex-wrap:wrap;justify-content:center;}
+  .caption{margin-top:14px;font-family:var(--font-mono);font-size:11px;color:var(--mycelium);letter-spacing:.18em;text-transform:uppercase;text-align:center;}
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="ios-frame.jsx"></script>
+<script type="text/babel" src="components.jsx"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState } = React;
+
+const MENU = [
+  { name: "Lion's mane latte",   desc: "Oat milk · 2 shots · lion's mane",    price: "$5.75", tags: ["L-Mane"], grad: 'linear-gradient(135deg,#C75A3C,#E8A04A)' },
+  { name: "Reishi cortado",      desc: "Grounding · half-foam",               price: "$4.75", tags: ["Reishi"], grad: 'linear-gradient(135deg,#6B7A4A,#B8C293)' },
+  { name: "Cordyceps americano", desc: "Long black · tincture",               price: "$4.25", tags: ["Cords"],  grad: 'linear-gradient(135deg,#6B4A2B,#E8A04A)' },
+  { name: "Chaga mocha",         desc: "Dark chocolate · chaga · sea salt",   price: "$5.95", tags: ["Chaga"],  grad: 'linear-gradient(135deg,#C75A3C,#E8DCC4)' },
+  { name: "House cappuccino",    desc: "No mushroom, no attitude",            price: "$4.50", tags: [],         grad: 'linear-gradient(135deg,#5A7A8C,#BFD4DD)' },
+];
+
+// ============ HOME SCREEN ============
+function HomeScreen({ setScreen, cart, setCart }) {
+  const [cat, setCat] = useState('Mushroom');
+  const addToCart = (item) => setCart([...cart, item]);
+  return (
+    <div style={appStyles.screen}>
+      <AppTopBar />
+      <div style={{ flex: 1, overflow: 'auto' }}>
+        <GreetingCard onOrder={() => addToCart(MENU[0])} />
+        <div style={{ ...appStyles.kicker, padding: '0 20px 8px' }}>Today's menu</div>
+        <CategoryChips cat={cat} setCat={setCat} />
+        {MENU.map(it => <MenuItem key={it.name} item={it} onTap={addToCart} />)}
+        <div style={{ height: 180 }} />
+      </div>
+      <CartFab count={cart.length} onOpen={() => setScreen('cart')} />
+      <TabBar tab="home" setTab={(t) => setScreen(t)} />
+    </div>
+  );
+}
+
+// ============ CART SCREEN ============
+function CartScreen({ setScreen, cart, setCart }) {
+  const subtotal = cart.reduce((s, i) => s + parseFloat(i.price.slice(1)), 0);
+  return (
+    <div style={appStyles.screen}>
+      <AppTopBar showBack title="Your cart" onBack={() => setScreen('home')} />
+      <div style={{ flex: 1, overflow: 'auto', padding: '4px 0' }}>
+        {cart.length === 0 && <div style={{ padding: 40, textAlign: 'center', color: MYCELIUM }}>Nothing here yet.</div>}
+        {cart.map((it, i) => (
+          <div key={i} style={{ margin: '0 20px 12px', padding: 14, borderRadius: 20, background: SAND, display: 'flex', alignItems: 'center', gap: 14 }}>
+            <div style={{ width: 54, height: 54, borderRadius: 12, background: it.grad }} />
+            <div style={{ flex: 1 }}>
+              <div style={{ ...appStyles.display, fontSize: 17 }}>{it.name}</div>
+              <div style={{ fontSize: 12, color: MYCELIUM, marginTop: 2 }}>Oat · extra shot</div>
+            </div>
+            <div style={{ ...appStyles.display, fontSize: 16 }}>{it.price}</div>
+            <button onClick={() => setCart(cart.filter((_, idx) => idx !== i))} style={{ background: 'transparent', border: 0, cursor: 'pointer', color: MYCELIUM, fontSize: 18, padding: 4 }}>×</button>
+          </div>
+        ))}
+        {cart.length > 0 && (
+          <div style={{ margin: '10px 20px', padding: '16px 4px', borderTop: '1px solid rgba(43,29,20,0.12)', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+            <div style={{ fontSize: 14, color: MYCELIUM }}>Subtotal · {cart.length} item{cart.length>1?'s':''}</div>
+            <div style={{ ...appStyles.display, fontSize: 28 }}>${subtotal.toFixed(2)}</div>
+          </div>
+        )}
+      </div>
+      {cart.length > 0 && (
+        <div style={{ padding: '0 20px 12px', background: CREAM }}>
+          <button onClick={() => setScreen('confirm')} style={{
+            width: '100%', height: 56, border: 0, borderRadius: 999, cursor: 'pointer',
+            background: TERRACOTTA, color: '#FBF6EB', fontFamily: 'inherit', fontWeight: 600, fontSize: 16,
+          }}>Place order · pickup in 7 min</button>
+        </div>
+      )}
+      <TabBar tab="home" setTab={(t) => setScreen(t)} />
+    </div>
+  );
+}
+
+// ============ CONFIRMATION ============
+function ConfirmScreen({ setScreen, setCart }) {
+  return (
+    <div style={{ ...appStyles.screen, background: ESPRESSO, color: CREAM }}>
+      <div style={{ paddingTop: 72, padding: '72px 24px 0', flex: 1, display: 'flex', flexDirection: 'column' }}>
+        <div style={{ ...appStyles.kicker, color: SUNBLEACHED }}>Order #1184</div>
+        <div style={{ ...appStyles.display, fontSize: 52, color: CREAM, lineHeight: 1, marginTop: 12 }}>See you in<br/><span style={{ color: SUNBLEACHED }}>7 minutes.</span></div>
+        <div style={{ fontSize: 16, color: 'rgba(245,235,216,0.7)', marginTop: 20, lineHeight: 1.5 }}>
+          We'll have it ready on the pickup bar. Your 2nd cap this week is on us.
+        </div>
+        <div style={{ marginTop: 32, padding: 20, borderRadius: 20, background: 'rgba(245,235,216,0.08)', border: '1px solid rgba(245,235,216,0.15)' }}>
+          <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 13, color: 'rgba(245,235,216,0.7)' }}>PICKUP AT</div>
+          <div style={{ fontSize: 18, marginTop: 4, color: CREAM }}>Cafe Olé · 2108 Main St</div>
+        </div>
+        <div style={{ flex: 1 }} />
+        <button onClick={() => { setCart([]); setScreen('home'); }} style={{
+          marginBottom: 40, height: 54, border: 0, borderRadius: 999, cursor: 'pointer',
+          background: TERRACOTTA, color: '#FBF6EB', fontFamily: 'inherit', fontWeight: 600, fontSize: 16,
+        }}>Done</button>
+      </div>
+    </div>
+  );
+}
+
+// ============ CLUB (loyalty) ============
+function ClubScreen({ setScreen }) {
+  return (
+    <div style={appStyles.screen}>
+      <AppTopBar title="Cap Club" />
+      <div style={{ flex: 1, overflow: 'auto', paddingTop: 4 }}>
+        <CapClubCard />
+        <div style={{ ...appStyles.kicker, padding: '8px 20px 8px' }}>This week</div>
+        {[
+          { d: 'Tue', item: "Lion's mane latte", price: '$5.75' },
+          { d: 'Mon', item: "Cordyceps americano", price: '$4.25' },
+          { d: 'Sun', item: "Reishi cortado", price: '$4.75' },
+        ].map((r, i) => (
+          <div key={i} style={{ margin: '0 20px 10px', padding: '14px 16px', borderRadius: 16, background: SAND, display: 'flex', alignItems: 'center', gap: 14 }}>
+            <div style={{ ...appStyles.kicker, width: 36, color: MYCELIUM }}>{r.d}</div>
+            <div style={{ flex: 1, fontSize: 15 }}>{r.item}</div>
+            <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 13, color: MYCELIUM }}>{r.price}</div>
+          </div>
+        ))}
+      </div>
+      <TabBar tab="club" setTab={(t) => setScreen(t)} />
+    </div>
+  );
+}
+
+// ============ App shell ============
+function App() {
+  const [screen, setScreen] = useState('home');
+  const [cart, setCart] = useState([]);
+  const props = { setScreen, cart, setCart };
+  const renderScreen = (name) => {
+    if (name === 'cart')    return <CartScreen {...props} />;
+    if (name === 'confirm') return <ConfirmScreen {...props} />;
+    if (name === 'club')    return <ClubScreen {...props} />;
+    return <HomeScreen {...props} />;
+  };
+  return (
+    <div className="stage">
+      <div>
+        <IOSDevice width={380} height={780}>{renderScreen(screen)}</IOSDevice>
+        <div className="caption">
+          {screen === 'home' && 'Home · tap a drink to add, then view cart'}
+          {screen === 'cart' && 'Cart · remove items or place order'}
+          {screen === 'confirm' && 'Confirmation · pickup in 7'}
+          {screen === 'club' && 'Cap Club · loyalty'}
+        </div>
+      </div>
+      <div>
+        <IOSDevice width={380} height={780}>
+          <ClubScreen setScreen={setScreen} />
+        </IOSDevice>
+        <div className="caption">Cap Club (loyalty)</div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
